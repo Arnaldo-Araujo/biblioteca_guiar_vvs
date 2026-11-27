@@ -1,5 +1,7 @@
 # Compiled class file
 *.class
+target/
+*.sqlite
 
 # Log file
 *.log
@@ -10,7 +12,7 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package Files
 *.jar
 *.war
 *.nar
@@ -19,11 +21,11 @@
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# VM crash logs
 hs_err_pid*
 replay_pid*
 
-# Arquivos locais atuais deixados fora do Git
+# Arquivos locais e auxiliares mantidos fora do Git
 .agents/
 .env
 .env.example
@@ -31,5 +33,4 @@ antigravity.config.json
 config/
 docs/
 PLANEJAMENTO_PROJETO.md
-
 REGRAS_HUMANIZACAO.md
