@@ -1,74 +1,57 @@
-# 📚 Biblioteca Guiar — Validação e Verificação de Sistemas (VVS - IFRS)
+# Biblioteca Guiar - Validacao e Verificacao de Sistemas (IFRS)
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Quarkus](https://img.shields.io/badge/Quarkus-3.15-4695EB?style=for-the-badge&logo=quarkus&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-3.9+-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
-![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
+**Estudante:** Arnaldo Bezerra de Araujo Junior  
+**Professor:** Rodrigo Prestes Machado  
+**Disciplina:** Validacao e Verificacao de Sistemas - IFRS
 
-> **Estudante:** Arnaldo Bezerra de Araujo Junior  
-> **Professor:** Rodrigo Prestes Machado  
-> **Instituição:** Instituto Federal do Rio Grande do Sul (IFRS)  
-> **Disciplina:** Validação e Verificação de Sistemas (VVS)  
-> **Agentes Utilizados (`.agents`):** `devops` · `documentador` · `qa-tester` · `arquiteto`
+## Sobre o Projeto
 
----
+O sistema **Biblioteca Guiar** gerencia o acervo de livros, usuarios, emprestimos/devolucoes e mensagens de chat interno de uma biblioteca comunitaria, implementando controle de acesso em tres niveis (`LEITOR`, `ADMIN` e `SUPERADMIN`).
 
-## 📌 1. Sobre o Projeto
+O projeto foi desenvolvido em **Java** com o framework **Quarkus**, persistencia em **SQLite** via Hibernate ORM com Panache e gerenciamento de build via **Apache Maven**.
 
-O **Biblioteca Guiar** é um sistema de gestão de biblioteca (originalmente idealizado para a Igreja Metodista de Palmas no projeto Extensionista da Unitins) desenvolvido em **Java 21 com Quarkus**.
+## Estrutura do Repositorio
 
-O sistema permite o controle de acervo de livros, gestão de usuários com **Controle de Acesso Baseado em Papéis (RBAC)** em três níveis (`LEITOR`, `ADMIN` e `SUPER_ADMIN`), fluxo completo de empréstimos e devoluções com controle atômico de estoque, e um módulo de chat interno entre leitores e a administração.
+- `plano-de-teste.md`: Plano de teste contendo escopo, estrategia, criterios de entrada/saida, riscos, cronograma e ferramentas.
+- `pom.xml`: Configuracao do Maven com Quarkus, JUnit 5, Mockito, RestAssured, Selenium HtmlUnitDriver, JaCoCo e PMD.
+- `src/main/java/br/edu/ifrs/vvs/`:
+  - `model/`: Entidades `Book`, `User`, `Loan` e `Message`.
+  - `repository/`: Repositorios Panache de acesso ao banco SQLite.
+  - `service/LibraryService.java`: Regras de negocio (validacao de CPF, controle de estoque no emprestimo/devolucao, validacao de permissoes RBAC e sanitizacao contra XSS no chat).
+  - `resource/`: Endpoints REST (`/books`, `/users`, `/loans`, `/messages`).
+- `src/main/resources/META-INF/resources/index.html`: Interface web do sistema para interacao do usuario e testes de sistema.
+- `src/test/java/br/edu/ifrs/vvs/`:
+  - `unit/LibraryServiceTest.java`: Testes unitarios isolados com **JUnit 5** e **Mockito**.
+  - `component/BibliotecaComponentTest.java`: Testes de componente nos endpoints REST integrados ao banco com **RestAssured** e `@QuarkusTest`.
+  - `system/BibliotecaSystemTest.java`: Teste de sistema ponta a ponta na interface web com **Selenium WebDriver (HtmlUnitDriver)**.
+  - `security/BibliotecaSecurityTest.java`: Testes extras de seguranca (bloqueio de acesso indevido RBAC, neutralizacao de XSS no chat e tentativa de SQL Injection na busca).
+- `k6/teste-carga.js`: Script extra de teste de carga com **K6**.
+- `relatorios/`: Relatorios exportados da analise estatica (**PMD**), cobertura de codigo (**JaCoCo**) e resumo de execucao.
 
----
+## Credenciais e Perfis Padrao para Testes
 
-## 🗂️ 2. Estrutura de Documentação e Configuração
+Nas requisicoes REST e testes do sistema, o cabecalho `X-User-Role` identifica o perfil do usuario (`LEITOR`, `ADMIN` ou `SUPERADMIN`):
 
-| Arquivo | Descrição |
-| :--- | :--- |
-| [PLANEJAMENTO_PROJETO.md](PLANEJAMENTO_PROJETO.md) | Planejamento estratégico passo a passo para alcançar a nota máxima na disciplina. |
-| [docs/ENUNCIADO.md](docs/ENUNCIADO.md) | Enunciado oficial do projeto de Validação e Verificação de Sistemas. |
-| [docs/ETAPA_1_DEFINICAO_PROJETO.md](docs/ETAPA_1_DEFINICAO_PROJETO.md) | Documento da Etapa 1 (Definição do Sistema, Linguagem Java e Framework Quarkus). |
-| [docs/DOCUMENTACAO_VVS_IFRS.md](docs/DOCUMENTACAO_VVS_IFRS.md) | Especificação completa: Requisitos Funcionais (RF), Não Funcionais (RNF), Casos de Uso e Arquitetura Quarkus. |
-| [docs/plano-de-teste.md](docs/plano-de-teste.md) | **[Entregável 1]** Plano de Teste completo (Escopo, Estratégia, Critérios, Riscos, Cronograma e Ferramentas). |
-| [docs/CONFIGURACOES_E_SENHAS.md](docs/CONFIGURACOES_E_SENHAS.md) | Credenciais padrão dos perfis de teste (`SUPER_ADMIN`, `ADMIN`, `LEITOR`), senhas do banco e configurações Quarkus. |
-| [config/application.properties](config/application.properties) | Arquivo central de configuração do Quarkus (porta HTTP, banco H2/SQLite, credenciais e perfis `%dev`, `%test`, `%prod`). |
-| [.env.example](.env.example) | Variáveis de ambiente e credenciais padrão da aplicação e suíte de testes. |
-| [antigravity.config.json](antigravity.config.json) | Mapeamento dos 21 agentes especializados da pasta `.agents/`. |
+| Perfil | E-mail | Senha de Referencia | CPF Valido |
+| :--- | :--- | :--- | :--- |
+| `SUPERADMIN` | `superadmin@guiar.org` | `Guiar@Super2026!` | `11144477735` |
+| `ADMIN` | `admin@guiar.org` | `Guiar@Admin2026!` | `52998224725` |
+| `LEITOR` | `leitor@guiar.org` | `Guiar@Leitor2026!` | `12345678909` |
 
----
+## Como Executar os Testes e Relatorios
 
-## 🔐 3. Credenciais e Senhas Padrão do Sistema (Ambiente de Avaliação / Testes)
+Para rodar toda a bateria de testes (Unitarios, Componente, Sistema e Seguranca), gerar o relatorio de cobertura do **JaCoCo** e executar a analise estatica com **PMD**:
 
-Para facilitar a execução dos testes manuais, automatizados (Unitários, Componente, Sistema E2E, Carga e Segurança) e a correção pelo professor, o sistema é inicializado com as seguintes credenciais padrão:
+```bash
+mvn clean test pmd:pmd
+```
 
-### 3.1. Usuários da Aplicação (RBAC)
+- Relatorio de Cobertura (JaCoCo): `target/jacoco-report/index.html` (copia disponivel em `relatorios/jacoco-index.html`)
+- Relatorio de Analise Estatica (PMD): `target/site/pmd.html` (copia disponivel em `relatorios/pmd.html`)
 
-| Perfil (`Role`) | Nome | E-mail / Login | Senha Padrão | CPF | Permissões Principais |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`SUPER_ADMIN`** | Arnaldo Super Admin | `superadmin@guiar.org` | `Guiar@Super2026!` | `111.444.777-35` | Acesso total + promoção de usuários para `ADMIN` e configurações globais. |
-| **`ADMIN`** | Bibliotecário Admin | `admin@guiar.org` | `Guiar@Admin2026!` | `529.982.247-25` | Cadastrar/editar/excluir livros, aprovar/rejeitar empréstimos, registrar devoluções e responder chat. |
-| **`LEITOR`** | Maria Leitora | `leitor@guiar.org` | `Guiar@Leitor2026!` | `123.456.789-09` | Consultar acervo, solicitar empréstimos, ver histórico próprio e enviar mensagens no chat. |
-| **`LEITOR`** | João Membro | `joao@guiar.org` | `Guiar@Joao2026!` | `987.654.321-00` | Usuário secundário para testes de concorrência de estoque e isolamento de histórico. |
+Para executar a aplicacao em modo de desenvolvimento (`http://localhost:8080`) e rodar o teste de carga com **K6**:
 
-### 3.2. Banco de Dados e Serviços (Quarkus)
-
-| Recurso | Chave / Propriedade | Valor Padrão |
-| :--- | :--- | :--- |
-| **Servidor HTTP Quarkus (Dev/Prod)** | `quarkus.http.port` | `8080` (`http://localhost:8080`) |
-| **Servidor HTTP Quarkus (Testes)** | `quarkus.http.test-port` | `8081` (`http://localhost:8081`) |
-| **Banco de Dados (JDBC URL)** | `quarkus.datasource.jdbc.url` | `jdbc:h2:mem:biblioteca_guiar;DB_CLOSE_DELAY=-1` |
-| **Usuário do Banco de Dados** | `quarkus.datasource.username` | `guiar_admin` |
-| **Senha do Banco de Dados** | `quarkus.datasource.password` | `Guiar@DbPass2026` |
-| **Segredo Token / Auth Header** | `biblioteca.security.secret` | `VVS-IFRS-Quarkus-SecretKey-2026-BibliotecaGuiar` |
-
-*(Consulte [docs/CONFIGURACOES_E_SENHAS.md](docs/CONFIGURACOES_E_SENHAS.md) para detalhes adicionais de headers REST e configuração).*
-
----
-
-## 🧪 4. Ferramentas de Verificação e Validação (VVS)
-
-- **Análise Estática:** Apache Maven **PMD Plugin** & **Checkstyle Plugin**
-- **Testes Unitários & Cobertura:** **JUnit 5** + **Mockito** + **JaCoCo** (Meta $\ge 80\%$)
-- **Testes de Componente:** **QuarkusTest** + **RestAssured** + **Hibernate ORM Panache (H2)**
-- **Testes de Sistema (E2E):** **Playwright** / **Selenium WebDriver**
-- **Testes Extras:** **K6** (Teste de Carga) + **Suíte OWASP SecurityTest** (RBAC, Injection/XSS e Proteção de Dados)
+```bash
+mvn quarkus:dev
+k6 run k6/teste-carga.js
+```

@@ -130,6 +130,7 @@
         <version>3.21.2</version>
         <configuration>
           <targetJdk>17</targetJdk>
+          <typeResolution>false</typeResolution>
           <failOnViolation>false</failOnViolation>
           <printFailingErrors>true</printFailingErrors>
         </configuration>

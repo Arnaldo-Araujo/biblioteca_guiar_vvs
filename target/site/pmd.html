@@ -42,416 +42,98 @@
       <div id="contentBox">
 <section>
 <h2><a name="Resultados_do_PMD"></a>Resultados do PMD</h2><a name="Resultados_do_PMD"></a>
-<p>O seguinte documento cont&#xe9;m os resultados do <a class="externalLink" href="https://pmd.github.io">PMD</a> 6.55.0.</p>
-<p>O PMD n&#xe3;o encontrou problemas no seu c&#xf3;digo fonte.</p><section>
-<h3><a name="Processing_Errors"></a>Processing Errors</h3><a name="Processing_Errors"></a>
+<p>O seguinte documento cont&#xe9;m os resultados do <a class="externalLink" href="https://pmd.github.io">PMD</a> 6.55.0.</p><section>
+<h3><a name="Violations_By_Priority"></a>Violations By Priority</h3><a name="Violations_By_Priority"></a><section>
+<h4><a name="Priority_4"></a>Priority 4</h4><a name="Priority_4"></a><section>
+<h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FBookResource.java"></a>br/edu/ifrs/vvs/resource/BookResource.java</h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FBookResource.java"></a>
 <table border="0" class="bodyTable">
 <tr class="a">
-<th>Filename</th>
-<th>Problem</th></tr>
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Linha</th></tr>
 <tr class="b">
-<td align="left">br/edu/ifrs/vvs/model/Book.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\Book.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\Book.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>8</td></tr></table></section><section>
+<h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FLoanResource.java"></a>br/edu/ifrs/vvs/resource/LoanResource.java</h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FLoanResource.java"></a>
+<table border="0" class="bodyTable">
 <tr class="a">
-<td align="left">br/edu/ifrs/vvs/model/Loan.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\Loan.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\Loan.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Linha</th></tr>
 <tr class="b">
-<td align="left">br/edu/ifrs/vvs/model/Message.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\Message.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\Message.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>7</td></tr></table></section><section>
+<h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FMessageResource.java"></a>br/edu/ifrs/vvs/resource/MessageResource.java</h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FMessageResource.java"></a>
+<table border="0" class="bodyTable">
 <tr class="a">
-<td align="left">br/edu/ifrs/vvs/model/User.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\User.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\model\User.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Linha</th></tr>
 <tr class="b">
-<td align="left">br/edu/ifrs/vvs/repository/BookRepository.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\BookRepository.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\BookRepository.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>7</td></tr></table></section><section>
+<h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FUserResource.java"></a>br/edu/ifrs/vvs/resource/UserResource.java</h5><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FUserResource.java"></a>
+<table border="0" class="bodyTable">
 <tr class="a">
-<td align="left">br/edu/ifrs/vvs/repository/LoanRepository.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\LoanRepository.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\LoanRepository.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Linha</th></tr>
 <tr class="b">
-<td align="left">br/edu/ifrs/vvs/repository/MessageRepository.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\MessageRepository.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\MessageRepository.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>8</td></tr></table></section></section></section><section>
+<h3><a name="Arquivos"></a>Arquivos</h3><a name="Arquivos"></a><section>
+<h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FBookResource.java"></a>br/edu/ifrs/vvs/resource/BookResource.java</h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FBookResource.java"></a>
+<table border="0" class="bodyTable">
 <tr class="a">
-<td align="left">br/edu/ifrs/vvs/repository/UserRepository.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\UserRepository.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\repository\UserRepository.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Priority</th>
+<th>Linha</th></tr>
 <tr class="b">
-<td align="left">br/edu/ifrs/vvs/resource/BookResource.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\BookResource.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\BookResource.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>4</td>
+<td>8</td></tr></table></section><section>
+<h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FLoanResource.java"></a>br/edu/ifrs/vvs/resource/LoanResource.java</h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FLoanResource.java"></a>
+<table border="0" class="bodyTable">
 <tr class="a">
-<td align="left">br/edu/ifrs/vvs/resource/LoanResource.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\LoanResource.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\LoanResource.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Priority</th>
+<th>Linha</th></tr>
 <tr class="b">
-<td align="left">br/edu/ifrs/vvs/resource/MessageResource.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\MessageResource.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\MessageResource.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>4</td>
+<td>7</td></tr></table></section><section>
+<h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FMessageResource.java"></a>br/edu/ifrs/vvs/resource/MessageResource.java</h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FMessageResource.java"></a>
+<table border="0" class="bodyTable">
 <tr class="a">
-<td align="left">br/edu/ifrs/vvs/resource/UserResource.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\UserResource.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\resource\UserResource.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr>
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Priority</th>
+<th>Linha</th></tr>
 <tr class="b">
-<td align="left">br/edu/ifrs/vvs/service/LibraryService.java</td>
-<td>PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\service\LibraryService.java
-<div>
-<pre>net.sourceforge.pmd.PMDException: Error while processing C:\Projetos\vvsfinal\src\main\java\br\edu\ifrs\vvs\service\LibraryService.java
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:128)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:100)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCode(SourceCodeProcessor.java:62)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:89)
-	at net.sourceforge.pmd.processor.PmdRunnable.call(PmdRunnable.java:30)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166)
-	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:287)
-	at net.sourceforge.pmd.lang.java.typeresolution.PMDASMClassLoader.getImportedClasses(PMDASMClassLoader.java:118)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.populateClassName(ClassTypeResolver.java:1643)
-	at net.sourceforge.pmd.lang.java.typeresolution.ClassTypeResolver.visit(ClassTypeResolver.java:216)
-	at net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit.jjtAccept(ASTCompilationUnit.java:44)
-	at net.sourceforge.pmd.lang.java.typeresolution.TypeResolutionFacade.initializeWith(TypeResolutionFacade.java:21)
-	at net.sourceforge.pmd.lang.java.AbstractJavaHandler$5.start(AbstractJavaHandler.java:121)
-	at net.sourceforge.pmd.SourceCodeProcessor.usesTypeResolution(SourceCodeProcessor.java:178)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSource(SourceCodeProcessor.java:205)
-	at net.sourceforge.pmd.SourceCodeProcessor.processSourceCodeWithoutCache(SourceCodeProcessor.java:118)
-	... 10 more</pre></div></td></tr></table></section></section>
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>4</td>
+<td>7</td></tr></table></section><section>
+<h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FUserResource.java"></a>br/edu/ifrs/vvs/resource/UserResource.java</h4><a name="br.2Fedu.2Fifrs.2Fvvs.2Fresource.2FUserResource.java"></a>
+<table border="0" class="bodyTable">
+<tr class="a">
+<th>Rule</th>
+<th>Viola&#xe7;&#xe3;o</th>
+<th>Priority</th>
+<th>Linha</th></tr>
+<tr class="b">
+<td align="left"><a class="externalLink" href="https://pmd.github.io/pmd-6.55.0/pmd_rules_java_codestyle.html#unnecessaryimport">UnnecessaryImport</a></td>
+<td>Unused import 'jakarta.ws.rs.*'</td>
+<td>4</td>
+<td>8</td></tr></table></section></section></section>
       </div>
     </div>
     <div class="clear">
