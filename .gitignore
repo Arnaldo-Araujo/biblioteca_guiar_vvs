@@ -22,3 +22,13 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Arquivos locais atuais deixados fora do Git
+.agents/
+.env
+.env.example
+antigravity.config.json
+config/
+docs/
+PLANEJAMENTO_PROJETO.md
+
