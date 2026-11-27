@@ -1,0 +1,14 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.model,Loan,0,3,0,0,0,2,0,1,0,1
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.model,Book,21,6,0,0,7,3,1,1,1,1
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.model,User,18,6,0,0,6,3,1,1,1,1
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.model,Message,0,3,0,0,0,2,0,1,0,1
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.resource,MessageResource,0,30,0,0,0,6,0,3,0,3
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.resource,BookResource,60,30,3,1,15,7,4,4,2,4
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.resource,LoanResource,9,37,0,0,2,7,2,4,2,4
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.resource,UserResource,45,14,4,0,11,3,6,2,4,2
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.service,LibraryService,123,260,34,30,27,59,33,11,2,10
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.repository,MessageRepository,0,3,0,0,0,1,0,1,0,1
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.repository,UserRepository,0,3,0,0,0,1,0,1,0,1
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.repository,BookRepository,3,20,2,2,1,3,2,2,0,2
+BibliotecaComponentTest (QuarkusTest),br.edu.ifrs.vvs.repository,LoanRepository,10,3,0,0,1,1,1,1,1,1

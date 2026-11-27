@@ -1,0 +1,14 @@
+br\edu\ifrs\vvs\resource\UserResource.class
+br\edu\ifrs\vvs\model\Book.class
+br\edu\ifrs\vvs\model\User.class
+br\edu\ifrs\vvs\repository\LoanRepository.class
+br\edu\ifrs\vvs\service\LibraryService.class
+br\edu\ifrs\vvs\repository\MessageRepository.class
+br\edu\ifrs\vvs\resource\BookResource.class
+br\edu\ifrs\vvs\model\Message.class
+br\edu\ifrs\vvs\repository\UserRepository.class
+br\edu\ifrs\vvs\repository\BookRepository.class
+META-INF\panache-archive.marker
+br\edu\ifrs\vvs\model\Loan.class
+br\edu\ifrs\vvs\resource\MessageResource.class
+br\edu\ifrs\vvs\resource\LoanResource.class

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoanResource.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BibliotecaComponentTest (QuarkusTest)</a> &gt; <a href="index.source.html" class="el_package">br.edu.ifrs.vvs.resource</a> &gt; <span class="el_source">LoanResource.java</span></div><h1>LoanResource.java</h1><pre class="source lang-java linenums">package br.edu.ifrs.vvs.resource;
+
+import br.edu.ifrs.vvs.model.Loan;
+import br.edu.ifrs.vvs.repository.LoanRepository;
+import br.edu.ifrs.vvs.service.LibraryService;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import java.util.List;
+import java.util.Map;
+
+@Path(&quot;/loans&quot;)
+@Produces(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON)
+<span class="fc" id="L16">public class LoanResource {</span>
+
+    @Inject
+    LoanRepository loanRepository;
+
+    @Inject
+    LibraryService libraryService;
+
+    @GET
+    public List&lt;Loan&gt; getAll() {
+<span class="nc" id="L26">        return loanRepository.listAll();</span>
+    }
+
+    @GET
+    @Path(&quot;/user/{userId}&quot;)
+    public List&lt;Loan&gt; getByUser(@PathParam(&quot;userId&quot;) Long userId) {
+<span class="nc" id="L32">        return loanRepository.findByUserId(userId);</span>
+    }
+
+    @POST
+    public Response create(Map&lt;String, Long&gt; payload) {
+<span class="fc" id="L37">        Long userId = payload.get(&quot;userId&quot;);</span>
+<span class="fc" id="L38">        Long bookId = payload.get(&quot;bookId&quot;);</span>
+<span class="fc" id="L39">        Loan loan = libraryService.solicitarEmprestimo(userId, bookId);</span>
+<span class="fc" id="L40">        return Response.status(Response.Status.CREATED).entity(loan).build();</span>
+    }
+
+    @PUT
+    @Path(&quot;/{id}/approve&quot;)
+    public Loan approve(@PathParam(&quot;id&quot;) Long id,
+                        @HeaderParam(&quot;X-User-Role&quot;) @DefaultValue(&quot;ADMIN&quot;) String role) {
+<span class="fc" id="L47">        return libraryService.aprovarEmprestimo(id, role);</span>
+    }
+
+    @PUT
+    @Path(&quot;/{id}/return&quot;)
+    public Loan returnLoan(@PathParam(&quot;id&quot;) Long id,
+                           @HeaderParam(&quot;X-User-Role&quot;) @DefaultValue(&quot;ADMIN&quot;) String role) {
+<span class="fc" id="L54">        return libraryService.devolverEmprestimo(id, role);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

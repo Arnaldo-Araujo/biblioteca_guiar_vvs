@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LibraryService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BibliotecaComponentTest (QuarkusTest)</a> &gt; <a href="index.source.html" class="el_package">br.edu.ifrs.vvs.service</a> &gt; <span class="el_source">LibraryService.java</span></div><h1>LibraryService.java</h1><pre class="source lang-java linenums">package br.edu.ifrs.vvs.service;
+
+import br.edu.ifrs.vvs.model.Book;
+import br.edu.ifrs.vvs.model.Loan;
+import br.edu.ifrs.vvs.model.Message;
+import br.edu.ifrs.vvs.model.User;
+import br.edu.ifrs.vvs.repository.BookRepository;
+import br.edu.ifrs.vvs.repository.LoanRepository;
+import br.edu.ifrs.vvs.repository.MessageRepository;
+import br.edu.ifrs.vvs.repository.UserRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import jakarta.ws.rs.WebApplicationException;
+import jakarta.ws.rs.core.Response;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@ApplicationScoped
+<span class="fc" id="L20">public class LibraryService {</span>
+
+    @Inject
+    BookRepository bookRepository;
+
+    @Inject
+    UserRepository userRepository;
+
+    @Inject
+    LoanRepository loanRepository;
+
+    @Inject
+    MessageRepository messageRepository;
+
+    public boolean isCpfValido(String cpf) {
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        if (cpf == null) {</span>
+<span class="nc" id="L36">            return false;</span>
+        }
+<span class="fc" id="L38">        String digits = cpf.replaceAll(&quot;\\D&quot;, &quot;&quot;);</span>
+<span class="pc bpc" id="L39" title="2 of 4 branches missed.">        if (digits.length() != 11 || digits.chars().distinct().count() == 1) {</span>
+<span class="nc" id="L40">            return false;</span>
+        }
+<span class="fc" id="L42">        return true;</span>
+    }
+
+    public void validarPermissaoAdmin(String role) {
+<span class="pc bpc" id="L46" title="1 of 4 branches missed.">        if (!&quot;ADMIN&quot;.equalsIgnoreCase(role) &amp;&amp; !&quot;SUPERADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="fc" id="L47">            throw new WebApplicationException(&quot;Acesso restrito a administradores&quot;, Response.Status.FORBIDDEN);</span>
+        }
+<span class="fc" id="L49">    }</span>
+
+    public void validarPermissaoSuperAdmin(String role) {
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">        if (!&quot;SUPERADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="fc" id="L53">            throw new WebApplicationException(&quot;Acesso restrito ao Super Administrador&quot;, Response.Status.FORBIDDEN);</span>
+        }
+<span class="nc" id="L55">    }</span>
+
+    @Transactional
+    public User criarUsuario(User user) {
+<span class="pc bpc" id="L59" title="4 of 8 branches missed.">        if (user == null || user.nome == null || user.nome.isBlank() || !isCpfValido(user.cpf)) {</span>
+<span class="nc" id="L60">            throw new WebApplicationException(&quot;Dados do usuario ou CPF invalidos&quot;, Response.Status.BAD_REQUEST);</span>
+        }
+<span class="pc bpc" id="L62" title="2 of 4 branches missed.">        if (user.role == null || user.role.isBlank()) {</span>
+<span class="nc" id="L63">            user.role = &quot;LEITOR&quot;;</span>
+        }
+<span class="fc" id="L65">        userRepository.persist(user);</span>
+<span class="fc" id="L66">        return user;</span>
+    }
+
+    @Transactional
+    public User promoverParaAdmin(Long userId, String requesterRole) {
+<span class="nc" id="L71">        validarPermissaoSuperAdmin(requesterRole);</span>
+<span class="nc" id="L72">        User user = userRepository.findById(userId);</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">        if (user == null) {</span>
+<span class="nc" id="L74">            throw new WebApplicationException(&quot;Usuario nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
+        }
+<span class="nc" id="L76">        user.role = &quot;ADMIN&quot;;</span>
+<span class="nc" id="L77">        return user;</span>
+    }
+
+    @Transactional
+    public Book cadastrarLivro(Book book, String requesterRole) {
+<span class="fc" id="L82">        validarPermissaoAdmin(requesterRole);</span>
+<span class="pc bpc" id="L83" title="4 of 8 branches missed.">        if (book == null || book.title == null || book.title.isBlank() || book.totalQuantity &lt;= 0) {</span>
+<span class="nc" id="L84">            throw new WebApplicationException(&quot;Dados do livro invalidos&quot;, Response.Status.BAD_REQUEST);</span>
+        }
+<span class="pc bpc" id="L86" title="3 of 4 branches missed.">        if (book.availableQuantity &lt;= 0 || book.availableQuantity &gt; book.totalQuantity) {</span>
+<span class="fc" id="L87">            book.availableQuantity = book.totalQuantity;</span>
+        }
+<span class="fc" id="L89">        bookRepository.persist(book);</span>
+<span class="fc" id="L90">        return book;</span>
+    }
+
+    @Transactional
+    public void removerLivro(Long bookId, String requesterRole) {
+<span class="nc" id="L95">        validarPermissaoAdmin(requesterRole);</span>
+<span class="nc" id="L96">        Book book = bookRepository.findById(bookId);</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">        if (book == null) {</span>
+<span class="nc" id="L98">            throw new WebApplicationException(&quot;Livro nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
+        }
+<span class="nc" id="L100">        bookRepository.delete(book);</span>
+<span class="nc" id="L101">    }</span>
+
+    @Transactional
+    public Loan solicitarEmprestimo(Long userId, Long bookId) {
+<span class="fc" id="L105">        User user = userRepository.findById(userId);</span>
+<span class="fc" id="L106">        Book book = bookRepository.findById(bookId);</span>
+<span class="pc bpc" id="L107" title="2 of 4 branches missed.">        if (user == null || book == null) {</span>
+<span class="nc" id="L108">            throw new WebApplicationException(&quot;Usuario ou livro nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
+        }
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (book.availableQuantity &lt;= 0) {</span>
+<span class="nc" id="L111">            throw new WebApplicationException(&quot;Livro sem exemplares disponiveis no estoque&quot;, Response.Status.BAD_REQUEST);</span>
+        }
+<span class="fc" id="L113">        Loan loan = new Loan();</span>
+<span class="fc" id="L114">        loan.user = user;</span>
+<span class="fc" id="L115">        loan.book = book;</span>
+<span class="fc" id="L116">        loan.requestDate = LocalDate.now();</span>
+<span class="fc" id="L117">        loan.status = &quot;PENDING&quot;;</span>
+<span class="fc" id="L118">        loanRepository.persist(loan);</span>
+<span class="fc" id="L119">        return loan;</span>
+    }
+
+    @Transactional
+    public Loan aprovarEmprestimo(Long loanId, String requesterRole) {
+<span class="fc" id="L124">        validarPermissaoAdmin(requesterRole);</span>
+<span class="fc" id="L125">        Loan loan = loanRepository.findById(loanId);</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">        if (loan == null) {</span>
+<span class="nc" id="L127">            throw new WebApplicationException(&quot;Emprestimo nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
+        }
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">        if (!&quot;PENDING&quot;.equals(loan.status)) {</span>
+<span class="nc" id="L130">            throw new WebApplicationException(&quot;Apenas emprestimos pendentes podem ser aprovados&quot;, Response.Status.BAD_REQUEST);</span>
+        }
+<span class="pc bpc" id="L132" title="1 of 2 branches missed.">        if (loan.book.availableQuantity &lt;= 0) {</span>
+<span class="nc" id="L133">            throw new WebApplicationException(&quot;Estoque esgotado para este livro&quot;, Response.Status.BAD_REQUEST);</span>
+        }
+<span class="fc" id="L135">        loan.book.availableQuantity -= 1;</span>
+<span class="fc" id="L136">        loan.status = &quot;APPROVED&quot;;</span>
+<span class="fc" id="L137">        loan.returnDate = LocalDate.now().plusDays(14);</span>
+<span class="fc" id="L138">        return loan;</span>
+    }
+
+    @Transactional
+    public Loan devolverEmprestimo(Long loanId, String requesterRole) {
+<span class="fc" id="L143">        validarPermissaoAdmin(requesterRole);</span>
+<span class="fc" id="L144">        Loan loan = loanRepository.findById(loanId);</span>
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (loan == null) {</span>
+<span class="nc" id="L146">            throw new WebApplicationException(&quot;Emprestimo nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
+        }
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">        if (!&quot;APPROVED&quot;.equals(loan.status)) {</span>
+<span class="nc" id="L149">            throw new WebApplicationException(&quot;Emprestimo nao esta ativo para devolucao&quot;, Response.Status.BAD_REQUEST);</span>
+        }
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">        if (loan.book.availableQuantity &lt; loan.book.totalQuantity) {</span>
+<span class="fc" id="L152">            loan.book.availableQuantity += 1;</span>
+        }
+<span class="fc" id="L154">        loan.status = &quot;RETURNED&quot;;</span>
+<span class="fc" id="L155">        loan.returnDate = LocalDate.now();</span>
+<span class="fc" id="L156">        return loan;</span>
+    }
+
+    @Transactional
+    public Message enviarMensagem(Long senderId, String content) {
+<span class="pc bpc" id="L161" title="2 of 4 branches missed.">        if (content == null || content.isBlank()) {</span>
+<span class="nc" id="L162">            throw new WebApplicationException(&quot;Mensagem vazia&quot;, Response.Status.BAD_REQUEST);</span>
+        }
+<span class="fc" id="L164">        User sender = userRepository.findById(senderId);</span>
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">        if (sender == null) {</span>
+<span class="nc" id="L166">            throw new WebApplicationException(&quot;Remetente nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
+        }
+<span class="fc" id="L168">        Message msg = new Message();</span>
+<span class="fc" id="L169">        msg.sender = sender;</span>
+        // Sanitiza tags HTML/script para evitar XSS no chat
+<span class="fc" id="L171">        msg.content = content.replace(&quot;&lt;&quot;, &quot;&amp;lt;&quot;).replace(&quot;&gt;&quot;, &quot;&amp;gt;&quot;);</span>
+<span class="fc" id="L172">        msg.timestamp = LocalDateTime.now();</span>
+<span class="fc" id="L173">        msg.read = false;</span>
+<span class="fc" id="L174">        messageRepository.persist(msg);</span>
+<span class="fc" id="L175">        return msg;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
