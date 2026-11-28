@@ -1,16 +1,20 @@
 # Compiled class file
 *.class
 target/
+
+# Database local
 *.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 
 # Log file
 *.log
 
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+# IDEs
+.idea/
+*.iml
+.vscode/
 
 # Package Files
 *.jar
@@ -24,13 +28,3 @@ target/
 # VM crash logs
 hs_err_pid*
 replay_pid*
-
-# Arquivos locais e auxiliares mantidos fora do Git
-.agents/
-.env
-.env.example
-antigravity.config.json
-config/
-docs/
-PLANEJAMENTO_PROJETO.md
-REGRAS_HUMANIZACAO.md

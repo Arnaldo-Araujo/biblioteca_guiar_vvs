@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LibraryService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BibliotecaComponentTest (QuarkusTest)</a> &gt; <a href="index.source.html" class="el_package">br.edu.ifrs.vvs.service</a> &gt; <span class="el_source">LibraryService.java</span></div><h1>LibraryService.java</h1><pre class="source lang-java linenums">package br.edu.ifrs.vvs.service;
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LibraryService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BibliotecaSecurityTest (QuarkusTest)</a> &gt; <a href="index.source.html" class="el_package">br.edu.ifrs.vvs.service</a> &gt; <span class="el_source">LibraryService.java</span></div><h1>LibraryService.java</h1><pre class="source lang-java linenums">package br.edu.ifrs.vvs.service;
 
 import br.edu.ifrs.vvs.model.Book;
 import br.edu.ifrs.vvs.model.Loan;
@@ -43,10 +43,10 @@ import java.time.LocalDateTime;
     }
 
     public void validarPermissaoAdmin(String role) {
-<span class="pc bpc" id="L46" title="1 of 4 branches missed.">        if (!&quot;ADMIN&quot;.equalsIgnoreCase(role) &amp;&amp; !&quot;SUPERADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="pc bpc" id="L46" title="2 of 4 branches missed.">        if (!&quot;ADMIN&quot;.equalsIgnoreCase(role) &amp;&amp; !&quot;SUPERADMIN&quot;.equalsIgnoreCase(role)) {</span>
 <span class="fc" id="L47">            throw new WebApplicationException(&quot;Acesso restrito a administradores&quot;, Response.Status.FORBIDDEN);</span>
         }
-<span class="fc" id="L49">    }</span>
+<span class="nc" id="L49">    }</span>
 
     public void validarPermissaoSuperAdmin(String role) {
 <span class="pc bpc" id="L52" title="1 of 2 branches missed.">        if (!&quot;SUPERADMIN&quot;.equalsIgnoreCase(role)) {</span>
@@ -79,15 +79,15 @@ import java.time.LocalDateTime;
 
     @Transactional
     public Book cadastrarLivro(Book book, String requesterRole) {
-<span class="fc" id="L82">        validarPermissaoAdmin(requesterRole);</span>
-<span class="pc bpc" id="L83" title="4 of 8 branches missed.">        if (book == null || book.title == null || book.title.isBlank() || book.totalQuantity &lt;= 0) {</span>
+<span class="nc" id="L82">        validarPermissaoAdmin(requesterRole);</span>
+<span class="nc bnc" id="L83" title="All 8 branches missed.">        if (book == null || book.title == null || book.title.isBlank() || book.totalQuantity &lt;= 0) {</span>
 <span class="nc" id="L84">            throw new WebApplicationException(&quot;Dados do livro invalidos&quot;, Response.Status.BAD_REQUEST);</span>
         }
-<span class="pc bpc" id="L86" title="3 of 4 branches missed.">        if (book.availableQuantity &lt;= 0 || book.availableQuantity &gt; book.totalQuantity) {</span>
-<span class="fc" id="L87">            book.availableQuantity = book.totalQuantity;</span>
+<span class="nc bnc" id="L86" title="All 4 branches missed.">        if (book.availableQuantity &lt;= 0 || book.availableQuantity &gt; book.totalQuantity) {</span>
+<span class="nc" id="L87">            book.availableQuantity = book.totalQuantity;</span>
         }
-<span class="fc" id="L89">        bookRepository.persist(book);</span>
-<span class="fc" id="L90">        return book;</span>
+<span class="nc" id="L89">        bookRepository.persist(book);</span>
+<span class="nc" id="L90">        return book;</span>
     }
 
     @Transactional
@@ -102,58 +102,58 @@ import java.time.LocalDateTime;
 
     @Transactional
     public Loan solicitarEmprestimo(Long userId, Long bookId) {
-<span class="fc" id="L105">        User user = userRepository.findById(userId);</span>
-<span class="fc" id="L106">        Book book = bookRepository.findById(bookId);</span>
-<span class="pc bpc" id="L107" title="2 of 4 branches missed.">        if (user == null || book == null) {</span>
+<span class="nc" id="L105">        User user = userRepository.findById(userId);</span>
+<span class="nc" id="L106">        Book book = bookRepository.findById(bookId);</span>
+<span class="nc bnc" id="L107" title="All 4 branches missed.">        if (user == null || book == null) {</span>
 <span class="nc" id="L108">            throw new WebApplicationException(&quot;Usuario ou livro nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
         }
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (book.availableQuantity &lt;= 0) {</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">        if (book.availableQuantity &lt;= 0) {</span>
 <span class="nc" id="L111">            throw new WebApplicationException(&quot;Livro sem exemplares disponiveis no estoque&quot;, Response.Status.BAD_REQUEST);</span>
         }
-<span class="fc" id="L113">        Loan loan = new Loan();</span>
-<span class="fc" id="L114">        loan.user = user;</span>
-<span class="fc" id="L115">        loan.book = book;</span>
-<span class="fc" id="L116">        loan.requestDate = LocalDate.now();</span>
-<span class="fc" id="L117">        loan.status = &quot;PENDING&quot;;</span>
-<span class="fc" id="L118">        loanRepository.persist(loan);</span>
-<span class="fc" id="L119">        return loan;</span>
+<span class="nc" id="L113">        Loan loan = new Loan();</span>
+<span class="nc" id="L114">        loan.user = user;</span>
+<span class="nc" id="L115">        loan.book = book;</span>
+<span class="nc" id="L116">        loan.requestDate = LocalDate.now();</span>
+<span class="nc" id="L117">        loan.status = &quot;PENDING&quot;;</span>
+<span class="nc" id="L118">        loanRepository.persist(loan);</span>
+<span class="nc" id="L119">        return loan;</span>
     }
 
     @Transactional
     public Loan aprovarEmprestimo(Long loanId, String requesterRole) {
-<span class="fc" id="L124">        validarPermissaoAdmin(requesterRole);</span>
-<span class="fc" id="L125">        Loan loan = loanRepository.findById(loanId);</span>
-<span class="pc bpc" id="L126" title="1 of 2 branches missed.">        if (loan == null) {</span>
+<span class="nc" id="L124">        validarPermissaoAdmin(requesterRole);</span>
+<span class="nc" id="L125">        Loan loan = loanRepository.findById(loanId);</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">        if (loan == null) {</span>
 <span class="nc" id="L127">            throw new WebApplicationException(&quot;Emprestimo nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
         }
-<span class="pc bpc" id="L129" title="1 of 2 branches missed.">        if (!&quot;PENDING&quot;.equals(loan.status)) {</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">        if (!&quot;PENDING&quot;.equals(loan.status)) {</span>
 <span class="nc" id="L130">            throw new WebApplicationException(&quot;Apenas emprestimos pendentes podem ser aprovados&quot;, Response.Status.BAD_REQUEST);</span>
         }
-<span class="pc bpc" id="L132" title="1 of 2 branches missed.">        if (loan.book.availableQuantity &lt;= 0) {</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        if (loan.book.availableQuantity &lt;= 0) {</span>
 <span class="nc" id="L133">            throw new WebApplicationException(&quot;Estoque esgotado para este livro&quot;, Response.Status.BAD_REQUEST);</span>
         }
-<span class="fc" id="L135">        loan.book.availableQuantity -= 1;</span>
-<span class="fc" id="L136">        loan.status = &quot;APPROVED&quot;;</span>
-<span class="fc" id="L137">        loan.returnDate = LocalDate.now().plusDays(14);</span>
-<span class="fc" id="L138">        return loan;</span>
+<span class="nc" id="L135">        loan.book.availableQuantity -= 1;</span>
+<span class="nc" id="L136">        loan.status = &quot;APPROVED&quot;;</span>
+<span class="nc" id="L137">        loan.returnDate = LocalDate.now().plusDays(14);</span>
+<span class="nc" id="L138">        return loan;</span>
     }
 
     @Transactional
     public Loan devolverEmprestimo(Long loanId, String requesterRole) {
-<span class="fc" id="L143">        validarPermissaoAdmin(requesterRole);</span>
-<span class="fc" id="L144">        Loan loan = loanRepository.findById(loanId);</span>
-<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (loan == null) {</span>
+<span class="nc" id="L143">        validarPermissaoAdmin(requesterRole);</span>
+<span class="nc" id="L144">        Loan loan = loanRepository.findById(loanId);</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">        if (loan == null) {</span>
 <span class="nc" id="L146">            throw new WebApplicationException(&quot;Emprestimo nao encontrado&quot;, Response.Status.NOT_FOUND);</span>
         }
-<span class="pc bpc" id="L148" title="1 of 2 branches missed.">        if (!&quot;APPROVED&quot;.equals(loan.status)) {</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        if (!&quot;APPROVED&quot;.equals(loan.status)) {</span>
 <span class="nc" id="L149">            throw new WebApplicationException(&quot;Emprestimo nao esta ativo para devolucao&quot;, Response.Status.BAD_REQUEST);</span>
         }
-<span class="pc bpc" id="L151" title="1 of 2 branches missed.">        if (loan.book.availableQuantity &lt; loan.book.totalQuantity) {</span>
-<span class="fc" id="L152">            loan.book.availableQuantity += 1;</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">        if (loan.book.availableQuantity &lt; loan.book.totalQuantity) {</span>
+<span class="nc" id="L152">            loan.book.availableQuantity += 1;</span>
         }
-<span class="fc" id="L154">        loan.status = &quot;RETURNED&quot;;</span>
-<span class="fc" id="L155">        loan.returnDate = LocalDate.now();</span>
-<span class="fc" id="L156">        return loan;</span>
+<span class="nc" id="L154">        loan.status = &quot;RETURNED&quot;;</span>
+<span class="nc" id="L155">        loan.returnDate = LocalDate.now();</span>
+<span class="nc" id="L156">        return loan;</span>
     }
 
     @Transactional
